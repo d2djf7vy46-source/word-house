@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Word House - 学习英语单词，搭建温馨小屋。">
+  <title>Word House｜用英语搭建我的小屋</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="返回开始页">🏠 <span>Word House</span></a>
+      <span class="mini-note">Learn · Unlock · Build</span>
+    </header>
+
+    <section id="start-screen" class="screen active start-screen">
+      <div class="hero-copy">
+        <span class="eyebrow">MY FIRST ENGLISH ROOM</span>
+        <h1>Word House</h1>
+        <p class="subtitle">用英语，搭建我的小屋。</p>
+        <p class="intro">学习 10 个家居单词，答题解锁家具，<br>再把它们布置成你喜欢的房间。</p>
+        <button id="start-btn" class="primary-btn">开始搭建 <span>→</span></button>
+      </div>
+      <div class="hero-house" aria-hidden="true">
+        <div class="sun">☀</div>
+        <div class="roof"></div>
+        <div class="house-body">
+          <div class="house-window">☁</div>
+          <div class="house-door"></div>
+          <div class="flower">🌼</div>
+        </div>
+        <div class="ground"></div>
+      </div>
+    </section>
+
+    <section id="learn-screen" class="screen">
+      <div class="section-heading">
+        <span class="eyebrow">STEP 1 · LEARN</span>
+        <h2>认识新单词</h2>
+        <p>大声读一遍，再看看它在句子里的样子。</p>
+      </div>
+      <div class="progress-track"><div id="learn-progress" class="progress-fill"></div></div>
+      <div class="word-card">
+        <div id="learn-icon" class="word-icon"></div>
+        <span id="learn-count" class="count-pill"></span>
+        <h3 id="learn-word"></h3>
+        <p id="learn-chinese" class="chinese"></p>
+        <div class="example-box">
+          <span>EXAMPLE</span>
+          <p id="learn-example"></p>
+        </div>
+        <button id="next-word-btn" class="primary-btn"></button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <div class="section-heading">
+        <span class="eyebrow">STEP 2 · QUIZ</span>
+        <h2>赢得房间奖励</h2>
+        <p>选出正确答案，每答对一题就能解锁一件物品。</p>
+      </div>
+      <div class="progress-track"><div id="quiz-progress" class="progress-fill"></div></div>
+      <div class="quiz-card">
+        <span id="quiz-count" class="count-pill"></span>
+        <p class="question-label">请选择正确的中文意思</p>
+        <h3 id="quiz-word"></h3>
+        <div id="answer-options" class="answer-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" role="status"></div>
+      </div>
+    </section>
+
+    <section id="build-screen" class="screen build-screen">
+      <div class="section-heading compact-heading">
+        <span class="eyebrow">STEP 3 · BUILD</span>
+        <h2>布置你的 Word House</h2>
+        <p>点击左侧物品添加到房间，拖动它们调整位置。</p>
+      </div>
+      <div class="builder">
+        <aside class="inventory-panel">
+          <div class="panel-title"><h3>我的家具</h3><span>10 / 10</span></div>
+          <div id="inventory" class="inventory"></div>
+        </aside>
+        <div class="room-panel">
+          <div id="room" class="room" aria-label="可以布置家具的空房间">
+            <div class="room-hint">点击左侧家具<br>开始布置吧 ✨</div>
+          </div>
+          <div class="room-actions">
+            <button id="reset-btn" class="secondary-btn">↻ 重置房间</button>
+            <button id="finish-btn" class="primary-btn">完成我的房间 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary-screen" class="screen summary-screen">
+      <div class="celebration">✨</div>
+      <span class="eyebrow">ROOM COMPLETE!</span>
+      <h2>做得真棒！</h2>
+      <div class="summary-house">🏡</div>
+      <p class="summary-en">You learned <strong>10 words.</strong><br>You built your first English room.</p>
+      <p class="summary-cn">你已经迈出了用英语创造世界的第一步。</p>
+      <button id="play-again-btn" class="primary-btn">再玩一次 ↻</button>
+    </section>
+  </main>
+
+  <div id="reward-toast" class="reward-toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
